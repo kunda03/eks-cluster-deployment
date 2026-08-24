@@ -1,8 +1,13 @@
-data "aws_subnets" "available-subnets"{
-    filter {
-        name = "tag:Name"
-        values = ["Our-Public-*"]
-    }
+data "aws_subnets" "available-subnets" {
+  filter {
+    name   = "vpc-id"
+    values = ["vpc-0806bbd6b34d7db07"]
+  }
+
+  filter {
+    name   = "tag:Name"
+    values = ["Our-Public-*"]
+  }
 }
 
 resource "aws_eks_cluster" "project-cluster" {
@@ -37,7 +42,7 @@ resource "aws_eks_node_group" "node-grp" {
   capacity_type   = "ON_DEMAND"
   disk_size       = "20"
   instance_types  = ["t3.micro"]
-  labels = tomap({ env = "dev" })
+  labels          = tomap({ env = "dev" })
 
   scaling_config {
     desired_size = 2
@@ -52,5 +57,5 @@ resource "aws_eks_node_group" "node-grp" {
     aws_iam_role_policy_attachment.AmazonEKSWorkerNodePolicy,
     aws_iam_role_policy_attachment.AmazonEKS_CNI_Policy,
     aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryReadOnly
-    ]  
+  ]
 }
